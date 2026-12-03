@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Specification-Title: pkredition
+Specification-Vendor: PKR
+Specification-Version: 1
+Implementation-Title: PKR edition
+Implementation-Version: 1.0.3
+Implementation-Vendor: PKR

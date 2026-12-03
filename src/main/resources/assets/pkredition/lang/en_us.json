@@ -1,0 +1,10 @@
+{
+  "key.categories.pkredition": "PKR edition",
+  "key.pkredition.toggle": "Toggle Auto-Swap",
+  "pkredition.actionbar.prefix": "[PKR edition %s] ",
+  "pkredition.actionbar.label": "Auto-Swap: ",
+  "pkredition.actionbar.on": "ON",
+  "pkredition.actionbar.off": "OFF",
+  "pkredition.update.staged": "[PKR edition] Downloaded v%s! It will be updated automatically as soon as you close Minecraft.",
+  "pkredition.update.available": "[PKR edition] Update available: v%s -> v%s! Please run Update-Modpack.bat to update."
+}

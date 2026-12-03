@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="pkredition"
+version="1.0.3"
+displayName="PKR edition"
+displayURL="https://github.com/MrGladHubMan/PKR-edition"
+authors="PKR"
+description='''
+Client-side auto tool swap mod for Forge 1.16.5.
+Automatically switches hotbar tools for vanilla and modded blocks, with an in-game toggle key (F8).
+'''
+
+[[dependencies.pkredition]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36.2,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.pkredition]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.17)"
+    ordering="NONE"
+    side="CLIENT"

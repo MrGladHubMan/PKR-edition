@@ -1,0 +1,10 @@
+{
+  "key.categories.pkredition": "PKR edition",
+  "key.pkredition.toggle": "เปิด/ปิด สลับเครื่องมืออัตโนมัติ",
+  "pkredition.actionbar.prefix": "[PKR edition %s] ",
+  "pkredition.actionbar.label": "สลับเครื่องมืออัตโนมัติ: ",
+  "pkredition.actionbar.on": "เปิด (ON)",
+  "pkredition.actionbar.off": "ปิด (OFF)",
+  "pkredition.update.staged": "[PKR edition] ดาวน์โหลดเวอร์ชันใหม่ %s พร้อมแล้ว! ระบบจะอัปเดตให้อัตโนมัติทันทีเมื่อปิดเกม Minecraft",
+  "pkredition.update.available": "[PKR edition] มีเวอร์ชันใหม่ v%s -> v%s! กรุณารัน Update-Modpack.bat เพื่ออัปเดต"
+}

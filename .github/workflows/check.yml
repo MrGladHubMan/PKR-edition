@@ -1,0 +1,52 @@
+name: Check Release
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify version.json and release JAR
+        run: |
+          python3 - << 'PY'
+          import hashlib, json, pathlib, re, sys, zipfile
+
+          root = pathlib.Path('.').resolve()
+          raw = (root / 'version.json').read_bytes()
+          assert not raw.startswith(b'\xef\xbb\xbf'), 'version.json must not have BOM'
+          data = json.loads(raw.decode('utf-8'))
+
+          ver = data.get('pkrEditionVersion', '')
+          assert re.match(r'^\d+\.\d+\.\d+$', ver), f'Invalid version: {ver}'
+
+          mods = data.get('client', {}).get('requiredMods', [])
+          assert len(mods) == 1, f'Expected 1 mod entry, got {len(mods)}'
+          entry = mods[0]
+
+          expected_name = f'PKR-edition-{ver}.jar'
+          assert entry['name'] == expected_name, f"Name mismatch: {entry['name']} != {expected_name}"
+          assert entry['repoPath'] == f'releases/{expected_name}'
+          assert entry['targetPath'] == f'mods/{expected_name}'
+
+          jar = root / entry['repoPath']
+          assert jar.is_file(), f'Missing JAR: {jar}'
+          jar_bytes = jar.read_bytes()
+          assert len(jar_bytes) == entry['size'], f"Size mismatch: {len(jar_bytes)} != {entry['size']}"
+          sha = hashlib.sha256(jar_bytes).hexdigest()
+          assert sha == entry['sha256'].lower(), f"SHA-256 mismatch: {sha} != {entry['sha256']}"
+
+          with zipfile.ZipFile(jar, 'r') as zf:
+              assert 'META-INF/mods.toml' in zf.namelist(), 'Missing META-INF/mods.toml'
+              toml = zf.read('META-INF/mods.toml').decode('utf-8')
+              assert f'version="{ver}"' in toml, f'mods.toml version mismatch for {ver}'
+
+          print(f'OK: {expected_name} ({len(jar_bytes)} B, sha256={sha})')
+          PY

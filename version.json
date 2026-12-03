@@ -1,0 +1,17 @@
+{
+  "pkrEditionVersion": "1.0.3",
+  "mcVersion": "1.16.5",
+  "forgeVersion": "36.2.34",
+  "client": {
+    "requiredMods": [
+      {
+        "name": "PKR-edition-1.0.3.jar",
+        "repoPath": "releases/PKR-edition-1.0.3.jar",
+        "targetPath": "mods/PKR-edition-1.0.3.jar",
+        "size": 39300,
+        "sha256": "13d80b658345eab75fc8c22b45691343d09a08f0236abd560511628c233ed1cc",
+        "clientOnly": true
+      }
+    ]
+  }
+}
